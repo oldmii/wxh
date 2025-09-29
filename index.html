@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIHPLOD × 王小慧艺术馆合作提案</title>
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #e6f2ff;
+            --secondary-color: #f5f5f5;
+            --accent-color: #d4e6f1;
+            --text-color: #333;
+            --light-text: #666;
+            --border-color: #ddd;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 2.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+
+
+        section {
+
+            padding: 3rem 0;
+        }
+
+
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header p {
+
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--light-text);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #c5d9e8;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: #2c5aa0;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3d6f;
+        }
+
+        /* 顶部导航 */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2c5aa0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero区域 */
+        .hero {
+            height: 80vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 卡片布局 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3 i {
+            margin-right: 0.5rem;
+            color: #2c5aa0;
+        }
+
+        /* 价值卡片 */
+        .value-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .value-card h3 {
+
+            margin-bottom: 1.5rem;
+            color: #2c5aa0;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-item i {
+            font-size: 1.5rem;
+            color: #2c5aa0;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* 空间规划 */
+        .space-plan {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .space-diagram {
+            background-color: var(--primary-color);
+            padding: 2rem;
+            border-radius: 8px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .space-list {
+            list-style: none;
+        }
+
+        .space-list li {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .space-list li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #2c5aa0;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: rgba(230, 242, 255, 0.3);
+        }
+
+        /* 计算器样式 */
+        .calculator {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-field label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-field input, .input-field select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .scenario-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .scenario-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        .scenario-tab.active {
+            border-bottom-color: #2c5aa0;
+            color: #2c5aa0;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .result-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: #2c5aa0;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .chart-container {
+            margin-top: 2rem;
+            height: 300px;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--accent-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: 1.5rem;
+            width: 120px;
+            text-align: center;
+            font-weight: 600;
+            color: #2c5aa0;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-date {
+            right: calc(50% + 1rem);
+        }
+
+        .timeline-item:nth-child(even) .timeline-date {
+            left: calc(50% + 1rem);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #2c5aa0;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        /* 风险与KPI */
+        .risk-kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .risk-item, .kpi-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .risk-item:last-child, .kpi-item:last-child {
+            border-bottom: none;
+        }
+
+        .risk-title, .kpi-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .risk-title h4, .kpi-title h4 {
+            margin: 0;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            text-align: center;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+
+        .footer-section p, .footer-section a {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 0.75rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .ttt {
+            text-align: center;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+        }
+
+        /* 打印样式 */
+        @media print {
+            .navbar, .btn, .calculator, footer {
+                display: none;
+            }
+            
+            body {
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            section {
+                page-break-inside: avoid;
+            }
+            
+            .hero {
+                height: auto;
+                background: none;
+                color: black;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .value-cards, .space-plan, .risk-kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-content {
+                margin-left: 50px;
+            }
+            
+            .timeline-date {
+                left: 0 !important;
+                right: auto !important;
+                width: auto;
+                text-align: left;
+            }
+            
+            .timeline-marker {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+    ===========================================
+    可替换变量与默认值（修改位置说明）
+    ===========================================
+    
+    空间相关：
+    - 改造空间总面积：150 平方米（默认）
+    - SPA 房面积总计：90 平方米（3 间，每间 30 平方米）
+    - 接待区/商品展示：20 平方米；休息/艺术展示：20 平方米；员工休息/存储：20 平方米
+    
+    运营相关：
+    - 营业时段：每天 4-6 小时（默认 5 小时，可调）
+    - 单次服务价格区间：护理 500-3000 元，按摩 500-1200 元（默认单次平均客单价 1200 元）
+    - 平均每次服务时长：60 分钟（默认）
+    - 房间数量：3 间
+    - 日均接待率（每房）：30%（默认，可调）
+    - 目标会员数：120 人（默认），会员年费：3000 元（默认）
+    - 每月艺术/沙龙场次：2 场，每场净收入预估 15000 元（默认）
+    - 毛利率默认：60%
+    
+    收益结算模式：
+    - 两种情形可选——A) 艺术馆代收；B) 合资公司代收（合资公司中王小慧方持股 49%）；每月结算
+    
+    预算相关（可在预算区编辑）：
+    - 改造/装修成本：默认 800,000 元
+    - 家具设备成本：默认 200,000 元
+    - 启动库存：默认 150,000 元
+    - 营销费用：默认 100,000 元
+    - 月固定成本：默认 50,000 元
+    - 人员成本：默认 80,000 元/月
+    
+    假设值/需确认标识规则：
+    - 在页面中所有假设数据旁标注"（假设值）"或"（需确认）"
+    - 在计算器部分明确标注所有输入值为假设
+    
+    ===========================================
+    -->
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Hui + <br>王小慧艺术馆<br>NIHPLOD</a>
+                <ul class="nav-links">
+                    <li><a href="#overview">合作概述</a></li>
+                    <li><a href="#value">合作价值</a></li>
+                    <li><a href="#space">空间规划</a></li>
+                    <li><a href="#services">服务与价格</a></li>
+                    <li><a href="#calculator">收益测算</a></li>
+                    <li><a href="#timeline">时间线</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>艺术空间<br>与高端护肤的完美融合</h1>
+            <p>为高净值客群打造沉浸式艺术护肤体验，提升艺术馆商业价值与会员服务</p>
+            <a href="#calculator" class="btn btn-primary">查看收益测算</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="overview">
+            <div class="section-header">
+                <h2>合作概述</h2><br>
+                <p>强强联合 ♥️ 打造上海高端艺术护肤新地标</p>
+            </div>
+            <div class="ttt">
+            <p>本提案旨在将艺术馆 2F 或 3F 闲置商业空间（约 150 平方米）改造为 NIHPLOD 高端艺术护肤 SPA<br>面向 25-45 岁高净值女性提供融合艺术体验的一站式休闲、护理、时尚聚集地。</p><br>
+            <p>合作将充分利用艺术馆现有高端客群资源，提升艺术馆的商业变现能力与会员服务体验。</p>
+            </div>
+        </section>
+
+
+        <section id="value">
+            <div class="section-header">
+                <h2>合作价值与收益</h2>
+                <p>双方优势互补，创造 1+1>2 的协同效应</p>
+            </div>
+            <div class="value-cards">
+                <div class="value-card">
+                    <h3>NIHPLOD 收益</h3><br>
+                    <div class="value-item">
+                        <i class='bx bx-trending-up'></i>
+                        <div>
+                            <h4>品牌曝光提升</h4>
+                            <p>借助艺术馆高端定位与客流，提升品牌形象与知名度</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i class='bx bx-store'></i>
+                        <div>
+                            <h4>线下体验转化</h4>
+                            <p>通过沉浸式SPA体验，将艺术馆访客转化为品牌忠实客户</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i class='bx bx-user-plus'></i>
+                        <div>
+                            <h4>新会员供给</h4>
+                            <p>利用艺术馆高端会员资源，拓展高价值客户群体</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i class='bx bx-package'></i>
+                        <div>
+                            <h4>产品陈列销售</h4>
+                            <p>在艺术馆设置产品展示区，增加零售收入渠道</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <h3>王小慧艺术馆收益</h3><br>
+                    <div class="value-item">
+                        <i class='bx bx-dollar-circle'></i>
+                        <div>
+                            <h4>商业化变现</h4>
+                            <p>充分利用闲置空间，创造稳定现金流与额外收入</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i class='bx bx-group'></i>
+                        <div>
+                            <h4>客流提升</h4>
+                            <p>吸引护肤客户参观艺术展览，增加艺术馆访客量</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i class='bx bx-palette'></i>
+                        <div>
+                            <h4>艺术体验延展</h4>
+                            <p>将艺术元素融入护肤体验，丰富艺术馆服务内涵</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i class='bx bx-chat'></i>
+                        <div>
+                            <h4>社交属性增强</h4>
+                            <p>打造高端女性社交空间，提升会员服务价值</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="space">
+            <div class="section-header">
+                <h2>空间改造提案</h2>
+                <p>150平方米功能分区与设计要点</p>
+            </div>
+            <div class="space-plan">
+                <div class="space-diagram">
+                    <!-- 简易平面示意图 -->
+                    <div style="width: 100%; height: 100%; background: #d4e6f1; display: flex; justify-content: center; align-items: center; border-radius: 4px;">
+                        <div style="text-align: center; padding: 1rem;">
+                            <i class='bx bx-building' style="font-size: 3rem; color: #2c5aa0; margin-bottom: 1rem;"></i>
+                            <p>空间平面示意图 (暂无)</p>
+                            <p style="font-size: 0.9rem; color: #666;"></p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3>功能分区</h3>
+                    <ul class="space-list">
+                        <li>
+                            <strong>接待区/商品展示 (20 m²)</strong>
+                            <p>简约设计，高级材质，可同时接待4-6位客人，设置产品展示柜</p>
+                        </li>
+                        <li>
+                            <strong>SPA体验房 (3间 × 30 m²)</strong>
+                            <p>每间配备专业护肤设备，柔和灯光，隔音设计，艺术元素点缀</p>
+                        </li>
+                        <li>
+                            <strong>会员休憩/艺术展示区 (20 m²)</strong>
+                            <p>舒适座椅，艺术展品，茶点服务，可容纳8-10人</p>
+                        </li>
+                        <li>
+                            <strong>员工休息/物料存储区 (20 m²)</strong>
+                            <p>功能分区，存储货架，员工更衣与休息空间</p>
+                        </li>
+                    </ul>
+                    <p style="margin-top: 1.5rem; font-style: italic; color: #666;">注：以上面积为建议分配，可根据实际空间结构微调</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="section-header">
+                <h2>服务与价格建议</h2>
+                <p>高端定制护肤服务，融合艺术体验元素</p>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>服务名称</th>
+                        <th>时长</th>
+                        <th>建议售价（元）</th>
+                        <th>服务简介</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>艺术焕肤基础护理</td>
+                        <td>60分钟</td>
+                        <td>800-1200</td>
+                        <td>基础清洁、补水与舒缓，结合轻音乐与艺术视觉体验</td>
+                    </tr>
+                    <tr>
+                        <td>NIHPLOD 臻享面部护理</td>
+                        <td>90分钟</td>
+                        <td>1500-2200</td>
+                        <td>深层清洁、精华导入、定制面膜，配合艺术香氛</td>
+                    </tr>
+                    <tr>
+                        <td>艺术灵感全身护理</td>
+                        <td>120分钟</td>
+                        <td>2000-3000</td>
+                        <td>全身去角质、滋养护理，融合艺术主题环境与音乐</td>
+                    </tr>
+                    <tr>
+                        <td>会员专属艺术SPA</td>
+                        <td>150分钟</td>
+                        <td>2800-3800</td>
+                        <td>全面护理套餐，含私人艺术导览与定制茶点</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="color: #d32f2f; font-style: italic; margin-top: 1rem;">注：以上价格为假设值，需根据市场调研与成本分析最终确认</p>
+        </section>
+
+        <section id="membership">
+            <div class="section-header">
+                <h2>会员体系与活动设计</h2>
+                <p>分级会员制度，专属艺术沙龙体验</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://wp-cdn.4ce.cn/v2/1rTwSIF.png');"></div>
+                    <div class="card-content">
+                        <h3><i class='bx bx-crown'></i> 钻石会员</h3>
+                        <p><strong>年费：10,000元</strong></p>
+                        <p>权益：全年8次护理服务、优先预约权、专属艺术活动邀请、产品折扣</p>
+                        <p>目标人数：30人（假设值）</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://wp-cdn.4ce.cn/v2/3Fes44y.png');"></div>
+                    <div class="card-content">
+                        <h3><i class='bx bx-star'></i> 金卡会员</h3>
+                        <p><strong>年费：6,000元</strong></p>
+                        <p>权益：全年5次护理服务、活动优先报名、产品会员价</p>
+                        <p>目标人数：50人（假设值）</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://wp-cdn.4ce.cn/v2/qHEnCuM.png');"></div>
+                    <div class="card-content">
+                        <h3><i class='bx bx-user'></i> 银卡会员</h3>
+                        <p><strong>年费：3,000元</strong></p>
+                        <p>权益：全年2次护理服务、活动通知、产品体验机会</p>
+                        <p>目标人数：40人（假设值）</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <h3><br>艺术沙龙活动</h3>
+                <p>每月举办2场艺术主题沙龙，结合护肤体验与艺术交流，每场邀请15-20位嘉宾，通过门票销售与会员转化实现收入。</p>
+                <p><strong>示例活动：</strong> "艺术与肌肤的对话"、"当代艺术中的美学与护肤"</p>
+            </div>
+        </section>
+
+        <section id="operations">
+            <div class="section-header">
+                <h2>运营与人力配置</h2>
+                <p>高效运营模型，专业服务团队</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-time'></i> 营业时间</h3>
+                        <p>周二至周日：11:00 - 16:00（5小时）</p>
+                        <p>周一休息（设备维护与深度清洁）</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-calendar'></i> 接待能力</h3>
+                        <p>每房日均接待：3-4位客人</p>
+                        <p>全店日均接待：9-12位客人</p>
+                        <p>月均接待：240-300位客人（假设值）</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-group'></i> 人员配置</h3>
+                        <p>接待人员：2名（轮班）</p>
+                        <p>理疗师：4名（全职2名，兼职2名）</p>
+                        <p>运营经理：1名</p>
+                        <p>业务经理：1名</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="marketing">
+            <div class="section-header">
+                <h2>营销与引流策略</h2>
+                <p>多渠道整合营销，精准触达目标客群</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-party'></i> 开业活动</h3>
+                        <p>与王小慧新展览联动，举办VIP预览与体验活动</p>
+                        <p>邀请媒体、KOL与高净值客户参与</p>
+                        <p>提供限量开业礼包与会员优惠</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-network-chart'></i> 社媒与KOL</h3>
+                        <p>合作生活方式与美妆类KOL进行体验推广</p>
+                        <p>在小红书、抖音等平台发布内容</p>
+                        <p>利用艺术馆社交媒体资源交叉推广</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-transfer-alt'></i> 会员转化</h3>
+                        <p>将NIHPLOD电商会员导流至线下体验</p>
+                        <p>艺术馆会员专属护理套餐</p>
+                        <p>跨界合作企业员工福利计划</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <div class="section-header">
+                <h2>项目实施时间线</h2>
+                <p>12周完整实施周期，高效推进项目落地</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>签约与设计阶段</h4>
+                        <p>完成合作协议签署，空间设计概念确认，施工图纸制作</p>
+                    </div>
+                    <div class="timeline-date">第1-2周</div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>施工与改造</h4>
+                        <p>空间拆除与改造，水电工程，墙面与地面处理</p>
+                    </div>
+                    <div class="timeline-date">第3-6周</div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>设备采购与安装</h4>
+                        <p>SPA设备采购与安装，家具定制与摆放，系统调试</p>
+                    </div>
+                    <div class="timeline-date">第7-8周</div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>员工招聘与培训</h4>
+                        <p>核心团队组建，服务标准培训，试运营准备</p>
+                    </div>
+                    <div class="timeline-date">第9-10周</div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>内测与软开业</h4>
+                        <p>邀请内部嘉宾体验，流程优化，正式开业准备</p>
+                    </div>
+                    <div class="timeline-date">第11周</div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>正式开业</h4>
+                        <p>盛大开业活动，媒体宣传，全面投入运营</p>
+                    </div>
+                    <div class="timeline-date">第12周</div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator">
+            <div class="section-header">
+                <h2>预算与收益测算</h2>
+                <p>交互式财务模型，实时测算合作收益</p>
+            </div>
+            
+            <div class="calculator">
+                <h3>收益计算器</h3>
+                <p style="color: #d32f2f; margin-bottom: 1.5rem;">注：以下所有数值均为假设值，需根据实际情况调整</p>
+                
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="roomCount">房间数量</label>
+                        <input type="number" id="roomCount" value="3" min="1" max="10">
+                    </div>
+                    <div class="input-field">
+                        <label for="dailyHours">每日营业小时</label>
+                        <input type="number" id="dailyHours" value="5" min="4" max="8" step="0.5">
+                    </div>
+                    <div class="input-field">
+                        <label for="avgPrice">平均单次价格 (元)</label>
+                        <input type="number" id="avgPrice" value="1200" min="500" max="3000">
+                    </div>
+                    <div class="input-field">
+                        <label for="serviceDuration">平均服务时长 (分钟)</label>
+                        <input type="number" id="serviceDuration" value="90" min="60" max="180">
+                    </div>
+                    <div class="input-field">
+                        <label for="occupancyRate">每房日接待率 (%)</label>
+                        <input type="number" id="occupancyRate" value="50" min="10" max="100">
+                    </div>
+                    <div class="input-field">
+                        <label for="memberCount">目标会员数</label>
+                        <input type="number" id="memberCount" value="120" min="0" max="500">
+                    </div>
+                    <div class="input-field">
+                        <label for="memberFee">会员年均消费 (元)</label>
+                        <input type="number" id="memberFee" value="5000" min="1000" max="20000">
+                    </div>
+                    <div class="input-field">
+                        <label for="eventCount">每月活动场次</label>
+                        <input type="number" id="eventCount" value="2" min="0" max="10">
+                    </div>
+                    <div class="input-field">
+                        <label for="eventRevenue">每场活动收入 (元)</label>
+                        <input type="number" id="eventRevenue" value="15000" min="0" max="50000">
+                    </div>
+                    <div class="input-field">
+                        <label for="grossMargin">毛利率 (%)</label>
+                        <input type="number" id="grossMargin" value="65" min="30" max="80">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="renovationCost">装修改造成本 (元)</label>
+                        <input type="number" id="renovationCost" value="800000">
+                    </div>
+                    <div class="input-field">
+                        <label for="furnitureCost">家具设备成本 (元)</label>
+                        <input type="number" id="furnitureCost" value="200000">
+                    </div>
+                    <div class="input-field">
+                        <label for="inventoryCost">启动库存成本 (元)</label>
+                        <input type="number" id="inventoryCost" value="150000">
+                    </div>
+                    <div class="input-field">
+                        <label for="marketingCost">营销费用 (元)</label>
+                        <input type="number" id="marketingCost" value="100000">
+                    </div>
+                    <div class="input-field">
+                        <label for="monthlyFixedCost">月固定成本 (元)</label>
+                        <input type="number" id="monthlyFixedCost" value="50000">
+                    </div>
+                    <div class="input-field">
+                        <label for="monthlyStaffCost">月人员成本 (元)</label>
+                        <input type="number" id="monthlyStaffCost" value="80000">
+                    </div>
+                </div>
+                
+                <div style="margin: 2rem 0;">
+                    <h4>收益结算模式</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        <label style="display: flex; align-items: center;">
+                            <input type="radio" name="revenueModel" value="gallery" checked> 
+                            <span style="margin-left: 0.5rem;">艺术馆代收（艺术馆按合资持股比例月结）</span>
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="radio" name="revenueModel" value="joint"> 
+                            <span style="margin-left: 0.5rem;">合资公司代收（王小慧方持股 <input type="number" id="wkhShare" value="49" min="0" max="100" style="width: 60px; margin: 0 0.25rem;"> %）</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="scenario-tabs">
+                    <button class="scenario-tab active" data-scenario="base">基准情景</button>
+                    <button class="scenario-tab" data-scenario="conservative">保守情景</button>
+                    <button class="scenario-tab" data-scenario="optimistic">乐观情景</button>
+                </div>
+                
+                <div class="results">
+                    <div class="result-card">
+                        <div class="result-label">月总收入</div>
+                        <div class="result-value" id="monthlyRevenue">0</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">年总收入</div>
+                        <div class="result-value" id="annualRevenue">0</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">月毛利润</div>
+                        <div class="result-value" id="monthlyGrossProfit">0</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">月净利润</div>
+                        <div class="result-value" id="monthlyNetProfit">0</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">NIHPLOD 月收益</div>
+                        <div class="result-value" id="nihplodMonthly">0</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">王小慧方 月收益</div>
+                        <div class="result-value" id="wkhMonthly">0</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="scenarioChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="risks">
+            <div class="section-header">
+                <h2>风险与缓释措施</h2>
+                <p>前瞻性风险识别，制定有效应对策略</p>
+            </div>
+            <div class="risk-kpi-grid">
+                <div>
+                    <h3>主要风险与应对</h3>
+                    <div class="risk-item">
+                        <div class="risk-title">
+                            <h4>客流不稳定</h4>
+                        </div>
+                        <p><strong>应对：</strong>建立会员体系保证基础客流；与艺术馆展览联动吸引参观者；开展企业合作拓展团体客户</p>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-title">
+                            <h4>季节性波动</h4>
+                        </div>
+                        <p><strong>应对：</strong>推出季节性特色护理套餐；开展会员储值优惠活动；增加室内艺术活动减少天气影响</p>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-title">
+                            <h4>人员流动</h4>
+                        </div>
+                        <p><strong>应对：</strong>提供有竞争力薪酬与培训体系；建立清晰的职业发展路径；培养多技能员工降低依赖</p>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-title">
+                            <h4>结算延迟</h4>
+                        </div>
+                        <p><strong>应对：</strong>在合作协议中明确结算周期与流程；建立定期对账机制；设置结算缓冲资金</p>
+                    </div>
+                </div>
+                <div>
+                    <h3>关键绩效指标 (KPI)</h3>
+                    <div class="kpi-item">
+                        <div class="kpi-title">
+                            <h4>房间利用率</h4>
+                        </div>
+                        <p>目标：日均50%以上（假设值）</p>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-title">
+                            <h4>每房日收益</h4>
+                        </div>
+                        <p>目标：2000元/房/天以上（假设值）</p>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-title">
+                            <h4>会员转化率</h4>
+                        </div>
+                        <p>目标：体验客户25%转化为会员（假设值）</p>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-title">
+                            <h4>会员留存率</h4>
+                        </div>
+                        <p>目标：年续费率70%以上（假设值）</p>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-title">
+                            <h4>客户复购率</h4>
+                        </div>
+                        <p>目标：60天内二次消费率40%（假设值）</p>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-title">
+                            <h4>活动转化率</h4>
+                        </div>
+                        <p>目标：活动参与者15%转化为会员（假设值）</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="next-steps">
+            <div class="section-header">
+                <h2>下一步行动与附件</h2>
+                <p>明确后续步骤，推动项目落地</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-check-circle'></i> 需确认事项</h3><br>
+                        <ul style="padding-left: 1.5rem;">
+                            <li>空间面积细节确认</li><br>
+                            <li>合资股权结构与结算条款</li><br>
+                            <li>装修设计方案审批</li><br>
+                            <li>保险与合规要求</li><br>
+                            <li>员工与培训计划</li><br>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class='bx bx-calendar-event'></i> 建议时间表</h3><br>
+                        <ul style="padding-left: 1.5rem;">
+                            <li>2周内：完成合作协议签署</li><br>
+                            <li>4周内：确定空间设计方案</li><br>
+                            <li>8周内：完成主要施工与采购</li><br>
+                            <li>10周内：完成团队组建与培训</li><br>
+                            <li>12周内：正式开业</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于合作</h3>
+
+                    <p>本提案旨在探讨 NIHPLOD 与王小慧艺术馆的合作可能性，充分利用艺术馆闲置空间，打造高端艺术护肤体验中心。</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 NIHPLOD × 王小慧艺术馆 合作提案. <br>本文件内容保密，仅限内部决策使用。</p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 计算器功能实现
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有输入元素
+            const roomCount = document.getElementById('roomCount');
+            const dailyHours = document.getElementById('dailyHours');
+            const avgPrice = document.getElementById('avgPrice');
+            const serviceDuration = document.getElementById('serviceDuration');
+            const occupancyRate = document.getElementById('occupancyRate');
+            const memberCount = document.getElementById('memberCount');
+            const memberFee = document.getElementById('memberFee');
+            const eventCount = document.getElementById('eventCount');
+            const eventRevenue = document.getElementById('eventRevenue');
+            const grossMargin = document.getElementById('grossMargin');
+            const renovationCost = document.getElementById('renovationCost');
+            const furnitureCost = document.getElementById('furnitureCost');
+            const inventoryCost = document.getElementById('inventoryCost');
+            const marketingCost = document.getElementById('marketingCost');
+            const monthlyFixedCost = document.getElementById('monthlyFixedCost');
+            const monthlyStaffCost = document.getElementById('monthlyStaffCost');
+            const wkhShare = document.getElementById('wkhShare');
+            const revenueModelRadios = document.querySelectorAll('input[name="revenueModel"]');
+            
+            // 获取结果显示元素
+            const monthlyRevenue = document.getElementById('monthlyRevenue');
+            const annualRevenue = document.getElementById('annualRevenue');
+            const monthlyGrossProfit = document.getElementById('monthlyGrossProfit');
+            const monthlyNetProfit = document.getElementById('monthlyNetProfit');
+            const nihplodMonthly = document.getElementById('nihplodMonthly');
+            const wkhMonthly = document.getElementById('wkhMonthly');
+            
+            // 获取情景标签
+            const scenarioTabs = document.querySelectorAll('.scenario-tab');
+            
+            // 当前情景
+            let currentScenario = 'base';
+            
+            // 情景参数乘数
+            const scenarioMultipliers = {
+                base: {
+                    occupancy: 1,
+                    price: 1,
+                    members: 1,
+                    events: 1
+                },
+                conservative: {
+                    occupancy: 0.7,
+                    price: 0.8,
+                    members: 0.8,
+                    events: 0.8
+                },
+                optimistic: {
+                    occupancy: 1.3,
+                    price: 1.2,
+                    members: 1.2,
+                    events: 1.2
+                }
+            };
+            
+            // 初始化图表
+            const ctx = document.getElementById('scenarioChart').getContext('2d');
+            let scenarioChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['保守情景', '基准情景', '乐观情景'],
+                    datasets: [{
+                        label: '月总收入 (万元)',
+                        data: [0, 0, 0],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(75, 192, 192, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(75, 192, 192)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '万元'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 情景标签点击事件
+            scenarioTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有active类
+                    scenarioTabs.forEach(t => t.classList.remove('active'));
+                    // 添加active类到当前标签
+                    this.classList.add('active');
+                    // 更新当前情景
+                    currentScenario = this.getAttribute('data-scenario');
+                    // 重新计算
+                    calculateResults();
+                });
+            });
+            
+            // 输入变化时重新计算
+            const inputs = document.querySelectorAll('.calculator input');
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateResults);
+            });
+            
+            // 收益模式变化时重新计算
+            revenueModelRadios.forEach(radio => {
+                radio.addEventListener('change', calculateResults);
+            });
+            
+            // 初始计算
+            calculateResults();
+            
+            // 计算函数
+            function calculateResults() {
+                // 获取当前情景乘数
+                const multipliers = scenarioMultipliers[currentScenario];
+                
+                // 获取输入值并应用情景乘数
+                const rooms = parseInt(roomCount.value);
+                const hours = parseFloat(dailyHours.value);
+                const price = parseFloat(avgPrice.value) * multipliers.price;
+                const duration = parseFloat(serviceDuration.value);
+                const occupancy = parseFloat(occupancyRate.value) / 100 * multipliers.occupancy;
+                const members = parseInt(memberCount.value) * multipliers.members;
+                const mFee = parseFloat(memberFee.value);
+                const events = parseInt(eventCount.value) * multipliers.events;
+                const eRevenue = parseFloat(eventRevenue.value);
+                const margin = parseFloat(grossMargin.value) / 100;
+                
+                // 获取成本值
+                const mFixedCost = parseFloat(monthlyFixedCost.value);
+                const mStaffCost = parseFloat(monthlyStaffCost.value);
+                
+                // 获取收益模式
+                let revenueModel = 'gallery';
+                revenueModelRadios.forEach(radio => {
+                    if (radio.checked) revenueModel = radio.value;
+                });
+                
+                // 获取王小慧持股比例
+                const wkhShareValue = parseFloat(wkhShare.value) / 100;
+                
+                // 计算每日服务次数
+                const dailyServicesPerRoom = Math.floor(hours * 60 / duration) * occupancy;
+                const totalDailyServices = dailyServicesPerRoom * rooms;
+                
+                // 计算服务收入
+                const dailyServiceRevenue = totalDailyServices * price;
+                const monthlyServiceRevenue = dailyServiceRevenue * 30;
+                
+                // 计算会员收入
+                const monthlyMemberRevenue = (members * mFee) / 12;
+                
+                // 计算活动收入
+                const monthlyEventRevenue = events * eRevenue;
+                
+                // 计算总收入
+                const mRevenue = monthlyServiceRevenue + monthlyMemberRevenue + monthlyEventRevenue;
+                const aRevenue = mRevenue * 12;
+                
+                // 计算毛利润
+                const mGrossProfit = mRevenue * margin;
+                
+                // 计算净利润
+                const mNetProfit = mGrossProfit - mFixedCost - mStaffCost;
+                
+                // 计算分成
+                let nihplodShare, wkhShareAmount;
+                
+                if (revenueModel === 'gallery') {
+                    // 艺术馆代收模式：艺术馆按合资持股比例结算给NIHPLOD
+                    nihplodShare = mNetProfit * (1 - wkhShareValue);
+                    wkhShareAmount = mNetProfit * wkhShareValue;
+                } else {
+                    // 合资公司代收模式：合资公司收入按股权分配
+                    nihplodShare = mNetProfit * (1 - wkhShareValue);
+                    wkhShareAmount = mNetProfit * wkhShareValue;
+                }
+                
+                // 更新结果显示
+                monthlyRevenue.textContent = formatCurrency(mRevenue);
+                annualRevenue.textContent = formatCurrency(aRevenue);
+                monthlyGrossProfit.textContent = formatCurrency(mGrossProfit);
+                monthlyNetProfit.textContent = formatCurrency(mNetProfit);
+                nihplodMonthly.textContent = formatCurrency(nihplodShare);
+                wkhMonthly.textContent = formatCurrency(wkhShareAmount);
+                
+                // 更新图表数据
+                updateChartData(mRevenue);
+            }
+            
+            // 格式化货币显示
+            function formatCurrency(value) {
+                if (value >= 10000) {
+                    return (value / 10000).toFixed(1) + '万';
+                }
+                return Math.round(value).toLocaleString();
+            }
+            
+            // 更新图表数据
+            function updateChartData(baseRevenue) {
+                const conservativeRevenue = baseRevenue * 
+                    (scenarioMultipliers.conservative.occupancy * 
+                     scenarioMultipliers.conservative.price * 
+                     scenarioMultipliers.conservative.members * 
+                     scenarioMultipliers.conservative.events);
+                
+                const optimisticRevenue = baseRevenue * 
+                    (scenarioMultipliers.optimistic.occupancy * 
+                     scenarioMultipliers.optimistic.price * 
+                     scenarioMultipliers.optimistic.members * 
+                     scenarioMultipliers.optimistic.events);
+                
+                scenarioChart.data.datasets[0].data = [
+                    conservativeRevenue / 10000,
+                    baseRevenue / 10000,
+                    optimisticRevenue / 10000
+                ];
+                scenarioChart.update();
+            }
+            
+            // 移动端菜单切换
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // 响应式调整
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navLinks.style.display = 'flex';
+                } else {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
